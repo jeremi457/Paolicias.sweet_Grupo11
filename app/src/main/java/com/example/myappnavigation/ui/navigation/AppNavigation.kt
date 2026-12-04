@@ -30,6 +30,8 @@ import com.example.myappnavigation.ui.screen.ReservationsScreen
 import com.example.myappnavigation.ui.screen.ScreenHeroe
 import com.example.myappnavigation.ui.screen.UploadReceiptScreen
 import com.example.myappnavigation.ui.screen.AdminReservasScreen
+import com.example.myappnavigation.ui.screen.AdminStaffFormScreen
+import com.example.myappnavigation.ui.screen.StaffAgendaScreen
 
 object Routes {
     const val SUPERHERO = "superhero"
@@ -206,6 +208,7 @@ fun AppNavigation() {
         composable(Routes.ADMIN_PRODUCTS) {
             AdminProductosScreen(
                 onVerReservasClick = { navController.navigate(Routes.ADMIN_RESERVATIONS) },
+                onCrearPersonalClick = { navController.navigate(Routes.ADMIN_STAFF_FORM) },
                 onNuevoClick = { navController.navigate(Routes.adminForm(0)) },
                 onEditarClick = { productoId ->
                     navController.navigate(Routes.adminForm(productoId))
@@ -229,6 +232,17 @@ fun AppNavigation() {
                 productoId = productoId,
                 onBackClick = { navController.popBackStack() },
                 onGuardado = { navController.popBackStack() }
+            )
+        }
+        composable(Routes.STAFF_AGENDA) {
+            StaffAgendaScreen(
+                onCerrarSesionClick = { cerrarSesion() }
+            )
+        }
+
+        composable(Routes.ADMIN_STAFF_FORM) {
+            AdminStaffFormScreen(
+                onBackClick = { navController.popBackStack() }
             )
         }
     }

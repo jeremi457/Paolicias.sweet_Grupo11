@@ -47,6 +47,7 @@ fun AdminProductosScreen(
     onEditarClick: (productoId: Int) -> Unit = {},
     onCerrarSesionClick: () -> Unit = {},
     onVerReservasClick: () -> Unit = {},
+    onCrearPersonalClick: () -> Unit = {},
     viewModel: AdminProductosViewModel = viewModel()
 ) {
     val productos = viewModel.productos
@@ -122,6 +123,20 @@ fun AdminProductosScreen(
                     ) {
                         Text(
                             text = "Ver reservas",
+                            color = Color(0xFF4C5BF5),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Button(
+                        onClick = onCrearPersonalClick,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEEF0FE)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Text(
+                            text = "Crear cuenta de personal",
                             color = Color(0xFF4C5BF5),
                             fontWeight = FontWeight.Bold
                         )
