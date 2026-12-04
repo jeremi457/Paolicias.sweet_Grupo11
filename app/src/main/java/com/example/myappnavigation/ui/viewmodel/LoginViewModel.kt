@@ -6,15 +6,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myappnavigation.data.database.AppDatabase
+import com.example.myappnavigation.data.repository.AuthRepository
 import com.example.myappnavigation.data.session.SesionManager
 import com.example.myappnavigation.model.LoginModel
 import kotlinx.coroutines.launch
 
 class LoginViewModel : ViewModel() {
+    private val repository = AuthRepository()
+
     var uiState by mutableStateOf(LoginModel())
         private set
     var errorMessage by mutableStateOf<String?>(null)
+        private set
+    var cargando by mutableStateOf(false)
         private set
 
     fun onEmailChanged(email: String) {
@@ -27,24 +31,31 @@ class LoginViewModel : ViewModel() {
         errorMessage = null
     }
 
-    fun onLoginClick(context: Context, onSuccess: () -> Unit) {
-        val email = uiState.email
+    // onSuccess recibe el rol que devolvió el servidor: CLIENTE, ADMIN o STAFF
+    fun onLoginClick(context: Context, onSuccess: (String) -> Unit) {
+        val email = uiState.email.trim()
         val password = uiState.password
         if (email.isBlank() || password.isBlank()) {
             errorMessage = "Ingresa correo y contraseña."
             return
         }
+        val appContext = context.applicationContext
+        cargando = true
         viewModelScope.launch {
-            val db = AppDatabase.getDatabase(context)
-            val user = db.usuarioDao().getUserByEmail(email)
-            if (user != null && user.password == password) {
-                uiState = uiState.copy(name = user.name)
-                errorMessage = null
-                // Guarda la sesión del cliente (en memoria y en SQLite)
-                SesionManager.guardar(context.applicationContext, "CLIENTE", user.name, user.email, null)
-                onSuccess()
+            val resultado = repository.login(email, password)
+            cargando = false
+            if (resultado.isSuccess) {
+                val respuesta = resultado.getOrThrow()
+                SesionManager.guardar(
+                    appContext,
+                    respuesta.rol,
+                    respuesta.nombre,
+                    email,
+                    respuesta.token
+                )
+                onSuccess(respuesta.rol)
             } else {
-                errorMessage = "Correo o contraseña incorrectos."
+                errorMessage = resultado.exceptionOrNull()?.message
             }
         }
     }

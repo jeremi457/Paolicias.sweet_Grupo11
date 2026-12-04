@@ -33,7 +33,7 @@ import com.example.myappnavigation.ui.viewmodel.LoginViewModel
 fun Login(
     onNavigateToRegister: () -> Unit,
     onNavigateToAdminLogin: () -> Unit,
-    onLoginSuccess: () -> Unit,
+    onLoginSuccess: (String) -> Unit,
     viewModel: LoginViewModel = viewModel()
 ) {
     val state = viewModel.uiState
@@ -87,13 +87,13 @@ fun Login(
 
             Button(
                 onClick = {
-                    viewModel.onLoginClick(context) {
+                    viewModel.onLoginClick(context) { rol ->
                         Toast.makeText(
                             context,
                             "¡Bienvenid@, ${SesionActual.nombre}!",
                             Toast.LENGTH_SHORT
                         ).show()
-                        onLoginSuccess()
+                        onLoginSuccess(rol)
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

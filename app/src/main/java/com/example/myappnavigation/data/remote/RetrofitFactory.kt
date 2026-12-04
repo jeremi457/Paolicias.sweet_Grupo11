@@ -19,7 +19,7 @@ object RetrofitFactory {
             val token = SesionActual.token
 
             // Evita enviar un token viejo/expirado al hacer login o registro
-            val esRutaPublica = path.contains("/login") || path.contains("/register")
+            val esRutaPublica = path.endsWith("/auth/login") || path.endsWith("/auth/registro")
 
             val peticion = if (!token.isNullOrBlank() && !esRutaPublica) {
                 original.newBuilder()
