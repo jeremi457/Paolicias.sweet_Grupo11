@@ -25,20 +25,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myappnavigation.data.session.SesionActual
 import com.example.myappnavigation.ui.components.Footer
 import com.example.myappnavigation.ui.components.Header
-import com.example.myappnavigation.ui.viewmodel.AdminLoginViewModel
+import com.example.myappnavigation.ui.viewmodel.LoginViewModel
 
 @Composable
 fun LoginAdmin(
-    onLoginExitoso: () -> Unit,
+    onLoginExitoso: (String) -> Unit,
     onVolverClick: () -> Unit,
-    viewModel: AdminLoginViewModel = viewModel()
+    viewModel: LoginViewModel = viewModel()
 ) {
     val state = viewModel.uiState
     val context = LocalContext.current
     Scaffold(
-        topBar = { Header("ACCESO ADMINISTRADOR") },
+        topBar = { Header("Acceso del personal") },
         bottomBar = { Footer() }
     ) { innerPadding ->
         Column(
@@ -54,7 +55,7 @@ fun LoginAdmin(
             OutlinedTextField(
                 value = state.email,
                 onValueChange = { viewModel.onEmailChanged(it) },
-                label = { Text("Correo del administrador") },
+                label = { Text("Correo") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth()
@@ -80,13 +81,13 @@ fun LoginAdmin(
             Spacer(modifier = Modifier.height(24.dp))
             Button(
                 onClick = {
-                    viewModel.onLoginClick(context) {
+                    viewModel.onLoginClick(context) { rol ->
                         Toast.makeText(
                             context,
-                            "¡Bienvenid@, administrador!",
+                            "¡Bienvenid@, ${SesionActual.nombre}!",
                             Toast.LENGTH_SHORT
                         ).show()
-                        onLoginExitoso()
+                        onLoginExitoso(rol)
                     }
                 },
                 enabled = !viewModel.cargando,

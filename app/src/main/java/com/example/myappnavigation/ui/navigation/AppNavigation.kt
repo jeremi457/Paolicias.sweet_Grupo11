@@ -30,6 +30,8 @@ import com.example.myappnavigation.ui.screen.ReservationsScreen
 import com.example.myappnavigation.ui.screen.ScreenHeroe
 import com.example.myappnavigation.ui.screen.UploadReceiptScreen
 import com.example.myappnavigation.ui.screen.AdminReservasScreen
+import com.example.myappnavigation.ui.screen.AdminStaffFormScreen
+import com.example.myappnavigation.ui.screen.StaffAgendaScreen
 
 object Routes {
     const val SUPERHERO = "superhero"
@@ -46,10 +48,19 @@ object Routes {
     const val UPLOAD_RECEIPT = "upload_receipt/{reservaId}"
     const val ADMIN_PRODUCTS = "admin_products"
     const val ADMIN_FORM = "admin_form/{productoId}"
+    const val STAFF_AGENDA = "staff_agenda"
+    const val ADMIN_STAFF_FORM = "admin_staff_form"
 
     fun adminForm(productoId: Int) = "admin_form/$productoId"
     fun quoter(productoId: Int) = "quoter/$productoId"
     fun uploadReceipt(reservaId: Int) = "upload_receipt/$reservaId"
+}
+
+fun rutaInicioPorRol(rol: String?): String = when (rol) {
+    "ADMIN" -> Routes.ADMIN_PRODUCTS
+    "STAFF" -> Routes.STAFF_AGENDA
+    "CLIENTE" -> Routes.PRINCIPAL
+    else -> Routes.SUPERHERO
 }
 
 @Composable
@@ -62,11 +73,7 @@ fun AppNavigation() {
 
     LaunchedEffect(Unit) {
         SesionManager.restaurar(context)
-        destinoInicial = when {
-            SesionActual.esAdmin() -> Routes.ADMIN_PRODUCTS
-            SesionActual.activa() -> Routes.PRINCIPAL
-            else -> Routes.SUPERHERO
-        }
+        destinoInicial = rutaInicioPorRol(SesionActual.rol)
     }
 
     val inicio = destinoInicial ?: return
@@ -115,13 +122,13 @@ fun AppNavigation() {
                 onNavigateToAdminLogin = {
                     navController.navigate(Routes.ADMIN_LOGIN)
                 },
-                onLoginSuccess = { irARaiz(Routes.PRINCIPAL) }
+                onLoginSuccess = { rol -> irARaiz(rutaInicioPorRol(rol)) }
             )
         }
 
         composable(Routes.ADMIN_LOGIN) {
             LoginAdmin(
-                onLoginExitoso = { irARaiz(Routes.ADMIN_PRODUCTS) },
+                onLoginExitoso = { rol -> irARaiz(rutaInicioPorRol(rol)) },
                 onVolverClick = { navController.popBackStack() }
             )
         }
@@ -201,6 +208,7 @@ fun AppNavigation() {
         composable(Routes.ADMIN_PRODUCTS) {
             AdminProductosScreen(
                 onVerReservasClick = { navController.navigate(Routes.ADMIN_RESERVATIONS) },
+                onCrearPersonalClick = { navController.navigate(Routes.ADMIN_STAFF_FORM) },
                 onNuevoClick = { navController.navigate(Routes.adminForm(0)) },
                 onEditarClick = { productoId ->
                     navController.navigate(Routes.adminForm(productoId))
@@ -224,6 +232,17 @@ fun AppNavigation() {
                 productoId = productoId,
                 onBackClick = { navController.popBackStack() },
                 onGuardado = { navController.popBackStack() }
+            )
+        }
+        composable(Routes.STAFF_AGENDA) {
+            StaffAgendaScreen(
+                onCerrarSesionClick = { cerrarSesion() }
+            )
+        }
+
+        composable(Routes.ADMIN_STAFF_FORM) {
+            AdminStaffFormScreen(
+                onBackClick = { navController.popBackStack() }
             )
         }
     }

@@ -16,6 +16,10 @@ object SesionActual {
 
     fun activa(): Boolean = rol != null
     fun esAdmin(): Boolean = rol == "ADMIN"
+
+    fun esStaff(): Boolean = rol == "STAFF"
+
+    fun esCliente(): Boolean = rol == "CLIENTE"
 }
 
 object SesionManager {

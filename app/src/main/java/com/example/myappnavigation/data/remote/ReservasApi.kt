@@ -28,6 +28,14 @@ data class ReservaDto(
     val abono: Int,
     val estado: String
 )
+data class AgendaDto(
+    val id: Int,
+    val fecha: String,
+    val horario: String,
+    val productoNombre: String,
+    val asistentes: Int,
+    val observaciones: String?
+)
 
 interface ReservasApi {
     @POST("reservas")
@@ -37,6 +45,10 @@ interface ReservasApi {
             List<ReservaDto>
     @GET("reservas/todas")
     suspend fun listarTodas(): List<ReservaDto>
+
+    @GET("reservas/agenda")
+    suspend fun agenda(): List<AgendaDto>
+
     @GET("reservas/{id}")
     suspend fun obtener(@Path("id") id: Int): ReservaDto
 }
