@@ -209,6 +209,7 @@ fun AppNavigation() {
             AdminProductosScreen(
                 onVerReservasClick = { navController.navigate(Routes.ADMIN_RESERVATIONS) },
                 onCrearPersonalClick = { navController.navigate(Routes.ADMIN_STAFF_FORM) },
+                onVerAgendaClick = { navController.navigate(Routes.STAFF_AGENDA) },
                 onNuevoClick = { navController.navigate(Routes.adminForm(0)) },
                 onEditarClick = { productoId ->
                     navController.navigate(Routes.adminForm(productoId))
@@ -236,6 +237,7 @@ fun AppNavigation() {
         }
         composable(Routes.STAFF_AGENDA) {
             StaffAgendaScreen(
+                onBackClick = if (SesionActual.esAdmin()) { { navController.popBackStack() } } else null,
                 onCerrarSesionClick = { cerrarSesion() }
             )
         }

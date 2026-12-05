@@ -3,6 +3,7 @@ package com.example.myappnavigation.ui.screen
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +38,7 @@ import java.util.Locale
 
 @Composable
 fun StaffAgendaScreen(
+    onBackClick: (() -> Unit)? = null,
     onCerrarSesionClick: () -> Unit = {},
     viewModel: StaffAgendaViewModel = viewModel()
 ) {
@@ -61,18 +64,31 @@ fun StaffAgendaScreen(
                     )
                     .padding(vertical = 20.dp, horizontal = 20.dp)
             ) {
-                Column {
-                    Text(
-                        text = "Agenda de eventos",
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = "Hola, ${SesionActual.nombre ?: "equipo"}",
-                        fontSize = 14.sp,
-                        color = Color(0xFFDDE1FF)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (onBackClick != null) {
+                        Text(
+                            text = "<",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            modifier = Modifier
+                                .clickable { onBackClick() }
+                                .padding(end = 16.dp)
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = "Agenda de eventos",
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = "Hola, ${SesionActual.nombre ?: "equipo"}",
+                            fontSize = 14.sp,
+                            color = Color(0xFFDDE1FF)
+                        )
+                    }
                 }
             }
 
